@@ -1,0 +1,106 @@
+.appContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 10px;
+    color: teal;
+}
+
+.circle{
+    height:600px;
+    width: 600px;
+    z-index: -1;
+    position: absolute;
+    border-radius: 50%;
+    background-color:whitesmoke;
+    filter: blur(100px);
+}
+
+.card{
+    height: 50vh;
+    min-width: 400px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 3px 5px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.searchbar{
+    position: absolute;
+    top: 10%;
+}
+
+.cityInput{
+    color: teal;
+    outline: none;
+    border: none;
+    border-left: 1px solid black;
+    border-color: black;
+    font-size: 1rem;
+    font-weight: bold;
+    /* border-radius: 5px; */
+    padding: 5px;
+    background-color: transparent;
+}
+
+.cityInput::placeholder{
+    color:grey;
+}
+
+.searchbtn{
+    font-size: 1rem;
+    padding: 5px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    background-color: teal;
+    color: white;
+}
+
+.CityDisplay{
+    font-size: 2rem;
+}
+
+.weatherCelsiusDisplay{
+    font-size: 1rem;
+    font-weight: bolder;
+}
+
+.weatherHumidityDisplay{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bolder;
+}
+
+.windSpeedDisplay{
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.weatherDescDisplay{
+    font-size: 1.5rem;
+    text-transform:capitalize;
+}
+
+.latandlong{
+    font-style:oblique;
+    font-weight: bold;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 3px;
+    text-align: center;
+}
+
+.errorDisplay{
+    background-color: gray;
+    width: 100%;
+    color: white;
+    padding: 5px;
+    font-size: large;
+    border-radius: 10px;
+}
