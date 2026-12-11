@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import './App.css';
 
 function App() {
-  // Date object to get user's Date and Time.
   const date = new Date();
   const [time, setTime] = useState(new Date());
 
@@ -81,7 +80,6 @@ if (!response.ok) {
     setLongitude('');
     setImage('');
 };
-
   
 const getUserCity = () => {
   navigator.geolocation.getCurrentPosition(
@@ -111,7 +109,6 @@ const getUserCity = () => {
 
         setDefaultCity(city);
 
-        // Pass the city directly instead of depending on React state.
         getUserLocationWeatherDetails(city);
 
       } catch (error) {
@@ -122,7 +119,6 @@ const getUserCity = () => {
   );
 };
 
-  
 const submitSearch = async () => {
     setSearchBtnClicked(true);
     const value = searchInput.trim();
@@ -150,7 +146,6 @@ const submitSearch = async () => {
             throw new Error(res.message || 'Unable to fetch weather data');
         }
 
-        // Extract weather and image separately
         const weather = res.data.result;
         const image = res.data.cityImage;
 
@@ -290,8 +285,6 @@ useEffect(()=> {
             </div>
 
             </div>
-
-            {/* {error && <h2 className={error? "errorDisplay": null}> <i className="fa-solid fa-circle-exclamation"></i>{error}</h2>} */}
 
           </div>
           </div>

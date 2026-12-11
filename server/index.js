@@ -1,8 +1,5 @@
 import express from 'express';
-// import dotenv from 'dotenv';
 import cors from 'cors';
-
-// dotenv.config();
 
 const app = express();
 
@@ -10,7 +7,6 @@ const weatherApiKey = process.env.WEATHER_API_KEY;
 const unsplashKey = process.env.UNSPLASH_ACCESS_KEY;
 const PORT = process.env.PORT || 3000;
 
-// Middlewares
 // Middlewares
 app.use(cors({
     origin: "https://1r92x2px-5173.inc1.devtunnels.ms",
@@ -85,10 +81,8 @@ app.post('/search', async (req, res) => {
             });
         }
 
-        // Fetch weather first
         const result = await fetcher(cityToSearch.trim());
 
-        // Image is optional; don't fail the weather request if Unsplash fails
         let cityImage = null;
 
         try {
