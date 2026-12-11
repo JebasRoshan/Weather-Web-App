@@ -1,0 +1,353 @@
+.appContainer{
+    display: flex;
+    height: 100dvh;
+    justify-content: center;
+    align-items: center;
+}
+
+.card{
+    position: relative;
+    height: 85dvh;
+    width: min(92%, 1200px);
+    border-radius: 0.3rem;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.70);
+    background-image: var(--background-image);
+    background-size: cover;
+    background-position: center;
+}
+
+table, th, td {
+    border: 1px solid white;
+    border-collapse: collapse;
+    padding: 10px;
+}
+
+th{
+    color: yellow;
+}
+
+.SuggestedLocationsTable{
+    font-size:clamp(10px, 1vw, 13px);
+    margin-block: auto;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: black;
+    backdrop-filter: blur(5px);
+    width: min(100%, 40rem);
+    border-radius: 0.5em;
+    text-align: center;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.dektopViewforSuggestedLocationsTable{
+    display: flex;
+    justify-content: space-around;
+}
+
+.userCityDegree{
+    font-size:xx-large;
+}
+
+.userCityWeatherMoreDetails{
+    display: grid;
+    grid-template-columns: repeat(5, 2fr);
+    grid-template-rows: 50% 50%;
+}
+
+.userCityWeatherMoreDetails .fa-solid{
+    display: block;
+}
+
+.cityWindSpeed{
+    grid-column-start: 1;
+}
+
+.cityHumidity{
+    grid-column-start: 3;
+}
+
+.cityDescription{
+    grid-column-start: 5;
+}
+
+.cityLattitude{
+    grid-column-start: 2;
+}
+
+.cityLongitude{
+    grid-column-start: 4;
+}
+
+.searchResultImage{
+    float: left;
+    width: 60%;
+    height: 100%;
+    background-position: center;
+    background-size: contain;
+    background-clip: border-box;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    border-top-left-radius: 0.3rem;
+    border-bottom-left-radius: 0.3rem;
+}
+
+.SearchandInfoSection{
+    position: relative;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100%;
+    border-radius: 0.3em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.SearchandInfoSectionAfterResultDisplayed{
+    position: relative;
+    background-color: gainsboro;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top-right-radius: 0.3rem;
+    border-bottom-right-radius: 0.3rem;
+}
+
+.searchbar {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    width: min(90%, 28rem);
+    margin-top: 2rem;
+}
+
+.searchbar .cityInput {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 1rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.searchbar .cityInput::placeholder{
+    text-align: center;
+}
+
+.searchbar .searchbtn{
+    background-color: orange;
+    padding: 5px;
+    box-shadow: 1px 1px 4px black;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    font-size: medium;
+    margin-left: 5px;
+}
+
+.searchbar .searchbtn:hover{
+    background-color: darkorange;
+    cursor: pointer;
+}
+
+.searchbar .searchbtn:active{
+    box-shadow: inset 2px 2px 4px black;
+}
+
+.info{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 30px;
+}
+
+.go-BackBtn{
+    position: absolute;
+    top: 3rem;
+    left: 3rem;
+    font-size: x-large;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: white;
+    color: black;
+    z-index: 5;
+}
+
+.weatherCelsiusDisplay{
+    font-size: clamp(25px, 5vw, 30px);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    position: relative;
+    top: 1rem;
+}
+
+.weatherSubInfo{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(15px, 3vw, 18px);
+    font-variant: small-caps;
+    padding: 2rem;
+}
+
+.errorDisplay{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    color: yellow;
+    font-size: xx-large;
+    width: 100%;
+    margin: auto;
+}
+
+/* Tablet */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    .card{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .searchResultImage{
+        width: 100%;
+        height: 35%;
+        background-size: cover;
+        border-top-right-radius: 0.3rem;
+    }
+
+    .SearchandInfoSectionAfterResultDisplayed{
+        height: 60dvh;
+        border-bottom-left-radius: 0.3rem;
+    }
+
+    .searchResultImage{
+        border-bottom-left-radius: 0;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 500px){
+    .card{
+        width: 100dvw;
+        height: 100dvh;
+        border-radius: 0;
+        background-image: var(--background-image);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .searchbar{
+        text-align: center;
+        margin-top: 0;
+        width: min(90%, 28rem);
+        margin: auto;
+    }
+
+    .searchbar .cityInput{
+        text-align: center;
+        font-size: medium;
+        font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        border: 1px solid black;
+        border-radius: 3px;
+        outline: none;
+        width: 70%;
+    }
+
+    .searchbar .cityInput::placeholder{
+        text-align: center;
+    }
+
+    .searchbar .searchbtn{
+        background-color: orange;
+        padding: 10px;
+        box-shadow: 1px 1px 4px black;
+        border-radius: 3px;
+        border: none;
+        font-weight: bold;
+        font-size: medium;
+    }
+
+    .searchbar .searchbtn:hover{
+        background-color: darkorange;
+    }
+
+    .searchbar .searchbtn:active{
+        box-shadow: inset 2px 2px 4px black;
+    }
+
+    .SuggestedLocationsTable{
+        display: flex;
+        flex-direction: column;
+        width: 90dvw;
+    }
+
+    .mobileviewforSuggestedLocationsTable{
+        font-size: smaller;
+    }
+
+    .searchResultImage{
+        float: none;
+        width: 100dvw;
+        height: 100dvh;
+        background-position: center;
+        background-size: cover;
+        background-clip: border-box;
+        background-repeat: no-repeat;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .SearchandInfoSectionAfterResultDisplayed{
+        position: absolute;
+        margin: auto;
+        margin-block: auto;
+        width: 90dvw;
+        top: 15%;
+        left: 5%;
+        background-color: rgba(255, 255, 255, 0.50);
+        backdrop-filter: blur(3px);
+        height: clamp(40%, 60dvh, 800px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+    .go-BackBtn{
+        position: absolute;
+        top: 3rem;
+        left: 1.5rem;
+        font-size: x-large;
+        color: black;
+        cursor: pointer;
+    }
+
+    .weatherCelsiusDisplay{
+        font-size: xx-large;
+    }
+
+    .info{
+        margin-block: auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .weatherSubInfo{
+        font-size: large;
+    }
+}
