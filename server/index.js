@@ -9,16 +9,15 @@ const PORT = process.env.PORT || 3000;
 
 // Middlewares
 app.use(cors({
-    origin: "https://1r92x2px-5173.inc1.devtunnels.ms",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    origin: process.env.FRONTEND_URL,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
-app.use(express.json());
 app.set('trust proxy', 1);
 
-// Fetch weather information
+// Fetch weather information from OPENWEATHERMAP
 async function fetcher(city) {
     const response = await fetch(
         `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${weatherApiKey}&units=metric`
@@ -35,7 +34,7 @@ async function fetcher(city) {
     return result;
 }
 
-// Fetch city image from Unsplash
+// Fetch city image from UNSPLASH
 async function fetchUnsplash(city) {
     const response = await fetch(
         `https://api.unsplash.com/search/photos?query=${encodeURIComponent(city + " city")}&per_page=1&orientation=landscape`,
@@ -66,11 +65,6 @@ async function fetchUnsplash(city) {
     };
 }
 
-// ------ Route Endpoints ------
-
-// User Current Location search endpoint using lat and lon
-
-// Search endpoint
 app.post('/search', async (req, res) => {
     try {
         const { cityToSearch } = req.body;

@@ -35,7 +35,7 @@ function App() {
 
     try{
       const response = await fetch(
-    'https://1r92x2px-3000.inc1.devtunnels.ms/search',
+    `${import.meta.env.SERVER_URL}/search`,
     {
         method: 'POST',
         headers: {
@@ -134,7 +134,7 @@ const submitSearch = async () => {
     try {
         setError('');
 
-        const response = await fetch('https://1r92x2px-3000.inc1.devtunnels.ms/search', {
+        const response = await fetch(`${import.meta.env.SERVER_URL}/search`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ cityToSearch: value })
